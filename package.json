@@ -1,0 +1,15 @@
+{
+  "name": "jnt-sulteng-final-project-kelompok3",
+  "version": "2.0.0",
+  "description": "Project Based 2 - REST API (v1 & v2), GraphQL, Keamanan Berlapis, dan Integrasi 2 Public API (BMKG Sulteng & OpenStreetMap Nominatim) - Kelompok 3 UNTAD",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "client": "node client_console.js"
+  },
+  "dependencies": {
+    "graphql": "^16.9.0"
+  },
+  "author": "Kelompok 3 - Bayu Jaladara Anantakuva, Muhammad Zakiyullah, Muh Fachri N., Hylmi Afrah D.",
+  "license": "MIT"
+}
