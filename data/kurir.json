@@ -1,0 +1,26 @@
+[
+  {
+    "id": "KUR-01",
+    "nama": "Muh Fachri N.",
+    "nim": "F5512520094",
+    "wilayah_tugas": "Palu - Parigi Moutong",
+    "armada": "Blind Van",
+    "status_aktif": true
+  },
+  {
+    "id": "KUR-02",
+    "nama": "Hylmi Afrah D.",
+    "nim": "F5512520092",
+    "wilayah_tugas": "Palu - Donggala - Sigi",
+    "armada": "Motor Box",
+    "status_aktif": true
+  },
+  {
+    "id": "KUR-03",
+    "nama": "Muhammad Zakiyullah",
+    "nim": "F5512530107",
+    "wilayah_tugas": "Palu - Poso",
+    "armada": "Truk Engkel",
+    "status_aktif": true
+  }
+]

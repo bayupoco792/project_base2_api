@@ -1,0 +1,26 @@
+[
+  {
+    "username": "bayu_admin",
+    "nama": "Bayu Jaladara Anantakuva (F5512520097)",
+    "role": "admin",
+    "password_hash": "salt_bayu:8c61877a712dcf686ea59e0a38fe617fd6d2bf4f7c1cdbdc3bc5f7ed070b9fdaa2e665edc6066dad3a38e434912223a5263e604a62adde9ce8e71471040b3314"
+  },
+  {
+    "username": "zakiyullah_admin",
+    "nama": "Muhammad Zakiyullah (F5512530107)",
+    "role": "admin",
+    "password_hash": "salt_zaki:de33fbdfb5bd5bb5ff1566c8bd31c2e9c6cff160f9eb4444b8dbe565848f6a8db5d79eb2f78878ad764c130be7b085c9f3d17c529473a245fd7a23b920ccff22"
+  },
+  {
+    "username": "fachri_staff",
+    "nama": "Muh Fachri N. (F5512520094)",
+    "role": "staff",
+    "password_hash": "salt_fachri:5c77531419c3d0f402d9fe59cb11484a1808de7b292668b2bfbced8662716ef7391dc569575322a8b8831896dd47ae486c23488c98b40c004bb6a5d6eea46425"
+  },
+  {
+    "username": "hylmi_staff",
+    "nama": "Hylmi Afrah D. (F5512520092)",
+    "role": "staff",
+    "password_hash": "salt_hylmi:4d3763f885798b67591de16733d2f9bd751c6932ef2202a85377c966fac2d8f2ff0d5984ff9bdcdc61ddce79d0cfe1488fb7287ac4eff921fd923aa39cda473e"
+  }
+]

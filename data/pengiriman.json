@@ -1,0 +1,28 @@
+[
+  {
+    "awb": "JD0123456789",
+    "kurir_id": "KUR-01",
+    "pengirim": "Bayu Jaladara Anantakuva (F5512520097)",
+    "penerima": "Muhammad Zakiyullah (F5512530107)",
+    "asal": "Palu",
+    "tujuan": "Parigi",
+    "berat_kg": 2.5,
+    "layanan": "EZ",
+    "ongkir": 45000,
+    "status": "SEDANG DIANTAR VIA JALUR KEBUN KOPI",
+    "waktu_update": "2026-12-02T10:00:00.000Z"
+  },
+  {
+    "awb": "JT9988776655",
+    "kurir_id": "KUR-02",
+    "pengirim": "Hylmi Afrah D. (F5512520092)",
+    "penerima": "Bayu Jaladara Anantakuva (F5512520097)",
+    "asal": "Palu",
+    "tujuan": "Donggala",
+    "berat_kg": 1.2,
+    "layanan": "SUPER",
+    "ongkir": 24000,
+    "status": "MANIFESTED DI GATEWAY PALU",
+    "waktu_update": "2026-12-02T11:15:00.000Z"
+  }
+]

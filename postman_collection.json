@@ -1,0 +1,355 @@
+{
+  "info": {
+    "name": "Project Based 2 - J&T Sulteng API (REST v1/v2, GraphQL, BMKG, OSM) - Kelompok 3",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8080"
+    },
+    {
+      "key": "apiKey",
+      "value": "jnt-sulteng-k3-apikey-2026"
+    },
+    {
+      "key": "adminToken",
+      "value": ""
+    },
+    {
+      "key": "staffToken",
+      "value": ""
+    }
+  ],
+  "item": [
+    {
+      "name": "TC01 - Negatif: Request Tanpa API Key (401)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('Ditolak 401 karena tanpa API Key', () => {",
+              "  pm.response.to.have.status(401);",
+              "  pm.expect(pm.response.json().code).to.eql('INVALID_API_KEY');",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/"
+      }
+    },
+    {
+      "name": "TC02 - Login Admin (Bayu) & Simpan Token Otomatis",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('Login Admin 200 & Token Tersimpan', () => {",
+              "  pm.response.to.have.status(200);",
+              "  const json = pm.response.json();",
+              "  pm.expect(json.data.user.role).to.eql('admin');",
+              "  pm.collectionVariables.set('adminToken', json.data.token);",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "x-api-key",
+            "value": "{{apiKey}}"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"username\": \"bayu_admin\", \"password\": \"sulteng2026\"}"
+        },
+        "url": "{{baseUrl}}/v2/login"
+      }
+    },
+    {
+      "name": "TC03 - Login Staff (Fachri) & Simpan Token Otomatis",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('Login Staff 200 & Token Tersimpan', () => {",
+              "  pm.response.to.have.status(200);",
+              "  const json = pm.response.json();",
+              "  pm.expect(json.data.user.role).to.eql('staff');",
+              "  pm.collectionVariables.set('staffToken', json.data.token);",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "x-api-key",
+            "value": "{{apiKey}}"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"username\": \"fachri_staff\", \"password\": \"sulteng2026\"}"
+        },
+        "url": "{{baseUrl}}/v2/login"
+      }
+    },
+    {
+      "name": "TC04 - Negatif: Akses /v2/pengiriman Tanpa Bearer Token (401)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('Ditolak 401 Tanpa Bearer Token', () => {",
+              "  pm.response.to.have.status(401);",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "x-api-key",
+            "value": "{{apiKey}}"
+          }
+        ],
+        "url": "{{baseUrl}}/v2/pengiriman"
+      }
+    },
+    {
+      "name": "TC05 - Negatif: Role Staff Mencoba POST Pengiriman (403 Forbidden)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('Ditolak 403 Forbidden untuk Role Staff', () => {",
+              "  pm.response.to.have.status(403);",
+              "  pm.expect(pm.response.json().code).to.eql('FORBIDDEN_ROLE');",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "x-api-key",
+            "value": "{{apiKey}}"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{staffToken}}"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"awb\": \"JD777888999\", \"kurir_id\": \"KUR-01\", \"asal\": \"Palu\", \"tujuan\": \"Poso\", \"berat_kg\": 2}"
+        },
+        "url": "{{baseUrl}}/v2/pengiriman"
+      }
+    },
+    {
+      "name": "TC06 - API v1 (Deprecated): Cek Header Sunset 2027-06-30",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('Status 200 & Header Sunset Ada', () => {",
+              "  pm.response.to.have.status(200);",
+              "  pm.response.to.have.header('Deprecation', 'true');",
+              "  pm.response.to.have.header('Sunset', '2027-06-30');",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "x-api-key",
+            "value": "{{apiKey}}"
+          }
+        ],
+        "url": "{{baseUrl}}/v1/pengiriman"
+      }
+    },
+    {
+      "name": "TC07 - API v2 CRUD: POST Buat Pengiriman Baru (Admin + OSM + BMKG)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('Status 201 Created & Terintegrasi OSM + BMKG', () => {",
+              "  pm.response.to.have.status(201);",
+              "  const json = pm.response.json();",
+              "  pm.expect(json.data.awb).to.eql('JD2026554433');",
+              "  pm.expect(json.data.integrasi_public_api).to.have.property('geocoding_osm');",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "x-api-key",
+            "value": "{{apiKey}}"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{adminToken}}"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"awb\": \"JD2026554433\", \"kurir_id\": \"KUR-03\", \"pengirim\": \"Bayu Jaladara\", \"penerima\": \"Zakiyullah\", \"asal\": \"Palu\", \"tujuan\": \"Poso\", \"berat_kg\": 3, \"layanan\": \"EZ\"}"
+        },
+        "url": "{{baseUrl}}/v2/pengiriman"
+      }
+    },
+    {
+      "name": "TC08 - API v2 CRUD: PUT Update Status Pengiriman (Admin)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('Status 200 OK setelah PUT', () => {",
+              "  pm.response.to.have.status(200);",
+              "  pm.expect(pm.response.json().data.status).to.include('SELESAI');",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "x-api-key",
+            "value": "{{apiKey}}"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{adminToken}}"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"status\": \"SELESAI DIANTAR KE PENERIMA DI POSO\"}"
+        },
+        "url": "{{baseUrl}}/v2/pengiriman/JD2026554433"
+      }
+    },
+    {
+      "name": "TC09 - GraphQL: Query Pengiriman + Relasi Kurir & OpenStreetMap",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('GraphQL Query 200 OK dengan Related Data', () => {",
+              "  pm.response.to.have.status(200);",
+              "  const json = pm.response.json();",
+              "  pm.expect(json.data.cariPengiriman.kurir).to.be.an('object');",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "x-api-key",
+            "value": "{{apiKey}}"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{staffToken}}"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"query\": \"query { cariPengiriman(awb: \\\"JD2026554433\\\") { awb asal tujuan status kurir { id nama armada } lokasi_tujuan_osm { display_name latitude longitude } } }\"}"
+        },
+        "url": "{{baseUrl}}/graphql"
+      }
+    },
+    {
+      "name": "TC10 - API v2 CRUD: DELETE Hapus Pengiriman Uji (Admin)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('Status 200 OK Data Terhapus', () => {",
+              "  pm.response.to.have.status(200);",
+              "  pm.expect(pm.response.json().data.deleted_awb).to.eql('JD2026554433');",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "DELETE",
+        "header": [
+          {
+            "key": "x-api-key",
+            "value": "{{apiKey}}"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{adminToken}}"
+          }
+        ],
+        "url": "{{baseUrl}}/v2/pengiriman/JD2026554433"
+      }
+    }
+  ]
+}
