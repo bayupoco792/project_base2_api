@@ -20,10 +20,7 @@ Aplikasi RESTful API & GraphQL berlatar operasional logistik **J&T Express di Su
    ```bash
    npm install
    ```
-2. Salin konfigurasi lingkungan (jika belum ada `.env`):
-   ```bash
-   cp .env.example .env
-   ```
+2. *(Opsional)* Konfigurasi lingkungan (`PORT`, `API_KEY`, `TOKEN_SECRET`, `TOKEN_TTL_SECONDS`) dapat diatur melalui environment variable atau file `.env` lokal; jika tidak diatur, server menggunakan nilai default bawaan.
 3. Jalankan server utama:
    ```bash
    node server.js
